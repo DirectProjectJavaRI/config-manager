@@ -3,7 +3,7 @@
 	<modelVersion>4.0.0</modelVersion>
 	<groupId>org.nhind</groupId>
 	<artifactId>config-manager</artifactId>
-	<version>9.1.0-SNAPSHOT</version>
+	<version>9.0.2-SNAPSHOT</version>
 	<packaging>jar</packaging>
 	<name>NHIN Direct Java configuration manager</name>
     <description>NHIN Direct Java configuration manager</description>
@@ -42,6 +42,14 @@
 	</properties>
 	<dependencyManagement>
 		<dependencies>
+			<!-- Pin all BouncyCastle artifacts to 1.87.  Must stay first: it overrides the 1.85.x BOM imported by spring-cloud-commons-dependencies. -->
+			<dependency>
+				<groupId>org.bouncycastle</groupId>
+				<artifactId>bc-jdk18on-bom</artifactId>
+				<version>1.87</version>
+				<type>pom</type>
+				<scope>import</scope>
+			</dependency>
 			<dependency>
 				<groupId>org.springframework.cloud</groupId>
 				<artifactId>spring-cloud-dependencies</artifactId>
@@ -55,17 +63,17 @@
 		<dependency>
 			<groupId>org.nhind</groupId>
 			<artifactId>config-service-client</artifactId>
-			<version>9.1.0-SNAPSHOT</version>
+			<version>9.0.2-SNAPSHOT</version>
 		</dependency>
 		<dependency>
 			<groupId>org.nhind</groupId>
 			<artifactId>direct-common</artifactId>
-			<version>9.1.0-SNAPSHOT</version>
+			<version>9.0.2-SNAPSHOT</version>
 		</dependency>
 		<dependency>
 			<groupId>org.nhind</groupId>
 			<artifactId>agent</artifactId>
-			<version>9.1.0-SNAPSHOT</version>
+			<version>9.0.2-SNAPSHOT</version>
 		</dependency>													
 	</dependencies>
 	<build>
